@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Accueil — MesServices{% endblock %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+{% block content %}
+<section class="container hero">
+  <span class="hero-kicker">Nos solutions</span>
+  <h1 class="hero-title">Des services simples et adaptés à vos besoins.</h1>
+  <p class="hero-subtitle">
+    Découvrez notre catalogue et souscrivez en quelques secondes, sans création de compte.
+  </p>
+  <a href="{% url 'services' %}" class="hero-btn">Voir les services &raquo;</a>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Nos services{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<section class="container services-section">
+  <div class="services-grid">
+    {% for service in services %}
+      <a href="{% url 'suscribe' service.id %}" class="service-card">
+        <div>
+          <span class="service-kicker">Service</span>
+          <h2 class="service-title">{{ service.name }}</h2>
+          {% if service.content %}
+            <p class="service-content">{{ service.content|truncatechars:180 }}</p>
+          {% endif %}
+        </div>
+
+        <span class="service-arrow" aria-hidden="true">&raquo;</span>
+      </a>
+    {% empty %}
+      <p class="services-empty">Aucun service disponible pour le moment.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

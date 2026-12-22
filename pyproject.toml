@@ -1,0 +1,23 @@
+[project]
+name = "lab"
+version = "0.1.0"
+description = "lab services to translate with ilangs..."
+authors = [
+    {name = "ishai82",email = "ishaimazal@gmail.com"}
+]
+requires-python = ">=3.14,<4"
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "django-environ (>=0.14.0,<0.15.0)",
+    "django-ilangs (>=0.2.1,<0.3.0)",
+    "deepl (>=2.1.0,<3.0.0)",
+    "gunicorn (>=27.0.1,<28.0.0)",
+    "whitenoise (>=6.12.0,<7.0.0)",
+    "dj-database-url (>=3.2.0,<4.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

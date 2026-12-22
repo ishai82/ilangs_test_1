@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ service.name }}{% endblock %}
+
+<link rel="stylesheet" href="{% static 'css/service_detail.css' %}">
+
+{% block content %}
+<section class="container detail-section">
+  <a href="{% url 'home' %}" class="detail-back">&laquo; Retour aux services</a>
+
+  <article class="detail-card">
+    <span class="detail-kicker">Service</span>
+    <h1 class="detail-title">{{ service.name }}</h1>
+
+    {% if service.content %}
+      <div class="detail-content">
+        {{ service.content|linebreaks }}
+      </div>
+    {% endif %}
+
+    <div class="detail-actions">
+      <a href="{% url 'suscribe' service.id %}" class="detail-btn">
+        Souscrire à ce service &raquo;
+      </a>
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/suscribe.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="suscribe-container">
+  <!-- En-tête : rappel du service choisi -->
+  <div class="service-summary">
+    <a href="{% url 'home' %}" class="back-link"> &laquo; Retour aux services</a>
+    <h1>{{ service.name }}</h1>
+    {% if service.content %}
+      <p class="service-desc">{{ service.content }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Formulaire de souscription -->
+  <form method="post" class="suscribe-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="full_name">Nom complet</label>
+      <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        placeholder="Ex. Kouassi Jean"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="phone_number">Téléphone</label>
+      <input
+        type="tel"
+        id="phone_number"
+        name="phone_number"
+        placeholder="Ex. 0700000000"
+        required
+      >
+    </div>
+
+    <button type="submit" class="btn-submit">Confirmer la souscription</button>
+  </form>
+</section>
+{% endblock %}

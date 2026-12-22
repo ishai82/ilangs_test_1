@@ -1,0 +1,85 @@
+.detail-section {
+  max-width: 780px;
+  padding: 24px 0 64px;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4b5563;
+  transition: color 0.2s ease;
+}
+
+.detail-back:hover {
+  color: #111111;
+}
+
+.detail-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  padding: 48px 44px;
+}
+
+.detail-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d7193f;
+  margin-bottom: 18px;
+}
+
+.detail-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0b0b0b;
+  margin: 0 0 24px;
+}
+
+.detail-content {
+  font-family: var(--font-main, "Montserrat", sans-serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3f3f46;
+  margin-bottom: 36px;
+}
+
+.detail-content p + p {
+  margin-top: 14px;
+}
+
+.detail-actions {
+  border-top: 1px solid #e5e5e5;
+  padding-top: 28px;
+}
+
+.detail-btn {
+  display: inline-block;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.detail-btn:hover {
+  background-color: #d7193f;
+}
+
+@media (max-width: 600px) {
+  .detail-card {
+    padding: 32px 24px;
+  }
+
+  .detail-title {
+    font-size: 1.8rem;
+  }
+}

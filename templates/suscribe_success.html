@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Souscription confirmée — MesServices{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/suscribe_success.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="container success-section">
+  <div class="success-card">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <span class="success-kicker">Confirmation</span>
+    <h1 class="success-title">Votre souscription a bien été prise en compte.</h1>
+    <p class="success-text">
+      Merci pour votre confiance{% if service %} concernant le service <strong>{{ service.name }}</strong>{% endif %}.
+      Notre équipe vous contactera très prochainement au numéro indiqué.
+    </p>
+
+    <div class="success-actions">
+      <a href="{% url 'services' %}" class="success-btn">Voir les autres services →</a>
+      <a href="{% url 'home' %}" class="success-link">Retour à l'accueil</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
